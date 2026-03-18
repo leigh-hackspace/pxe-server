@@ -57,16 +57,20 @@ with lib;
       boot.initrd.network.flushBeforeStage2 = false; # otherwise nfs dosen't work
       networking.useDHCP = lib.mkForce true;
 
+      boot.initrd.extraUtilsCommands = ''
+        copy_bin_and_libs ${pkgs.fuse}/bin/mount.fuse
+        copy_bin_and_libs ${pkgs.nfs-utils}/bin/mount.nfs
+        copy_bin_and_libs ${pkgs.nfs-utils}/bin/mount.nfs4
+      '';
+
       fileSystems."/" = mkImageMediaOverride {
         fsType = "tmpfs";
         options = [ "mode=0755" ];
       };
 
-      # # In stage 1, mount a tmpfs on top of /nix/store (the squashfs
-      # # image) to make this a live CD.
-      # fileSystems."/nix/.ro-store" = mkImageMediaOverride {
+      # fileSystems."/nix/pxe-server-squashfs" = mkImageMediaOverride {
       #   fsType = "nfs4";
-      #   device = "${config.netboot.nfsServer}:/pxe-server-nix-store";
+      #   device = "${config.netboot.nfsServer}:/pxe-server-squashfs";
       #   options = [
       #     "ro"
       #     "rsize=1048576"
@@ -78,12 +82,16 @@ with lib;
       #   ];
       #   neededForBoot = true;
       # };
-
+    
       fileSystems."/nix/pxe-server-squashfs" = mkImageMediaOverride {
         fsType = "nfs4";
         device = "${config.netboot.nfsServer}:/pxe-server-squashfs";
         options = [
           "ro"
+          "vers=4.2"
+          # "proto=tcp"
+          # "port=2049"
+          # "mountport=2049"
           "rsize=1048576"
           "hard"
           "intr"
@@ -121,6 +129,8 @@ with lib;
         };
         neededForBoot = true;
       };
+
+      boot.kernelParams = [ "ip=dhcp" ];
 
       boot.initrd.supportedFilesystems = [
         "nfs"
