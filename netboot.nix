@@ -54,8 +54,15 @@ with lib;
       boot.loader.grub.enable = false;
 
       boot.initrd.network.enable = true;
-      boot.initrd.network.flushBeforeStage2 = false; # otherwise nfs dosen't work
+      boot.initrd.network.flushBeforeStage2 = false; # otherwise NFS dosen't work
       networking.useDHCP = lib.mkForce true;
+
+      # boot.initrd.tools = [
+      #   "nfs"        # ← This pulls in mount.nfs, rpc.statd, etc.
+      #   "mount"      # Ensure core mount binary
+      #   "umount"
+      #   "grep"
+      # ];
 
       boot.initrd.extraUtilsCommands = ''
         copy_bin_and_libs ${pkgs.fuse}/bin/mount.fuse
@@ -67,21 +74,6 @@ with lib;
         fsType = "tmpfs";
         options = [ "mode=0755" ];
       };
-
-      # fileSystems."/nix/pxe-server-squashfs" = mkImageMediaOverride {
-      #   fsType = "nfs4";
-      #   device = "${config.netboot.nfsServer}:/pxe-server-squashfs";
-      #   options = [
-      #     "ro"
-      #     "rsize=1048576"
-      #     "hard"
-      #     "intr"
-      #     "nocto"
-      #     "noatime"
-      #     "actimeo=86400"
-      #   ];
-      #   neededForBoot = true;
-      # };
     
       fileSystems."/nix/pxe-server-squashfs" = mkImageMediaOverride {
         fsType = "nfs4";
@@ -89,9 +81,6 @@ with lib;
         options = [
           "ro"
           "vers=4.2"
-          # "proto=tcp"
-          # "port=2049"
-          # "mountport=2049"
           "rsize=1048576"
           "hard"
           "intr"
@@ -130,7 +119,7 @@ with lib;
         neededForBoot = true;
       };
 
-      boot.kernelParams = [ "ip=dhcp" ];
+      boot.kernelParams = [ "ip=dhcp" "rd.shell" "rd.systemd.unit=emergency.target" ];
 
       boot.initrd.supportedFilesystems = [
         "nfs"
