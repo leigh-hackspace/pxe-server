@@ -83,7 +83,7 @@ in
     "flakes"
   ];
 
-  systemd.sleep.extraConfig = ''
+  systemd.sleep.settings.Sleep = ''
     AllowSuspend=no
     AllowHibernation=no
     AllowHybridSleep=no
