@@ -202,10 +202,10 @@ in
   environment.systemPackages = with pkgs; [
     openldap # for ldapsearch
     google-chrome
-    vscode
-    arduino
-    wineWowPackages.stable
-    winetricks
+    # vscode
+    # arduino
+    # wineWowPackages.stable
+    # winetricks
   ];
 
   # fileSystems."/home" = {
