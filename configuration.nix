@@ -1,3 +1,5 @@
+{ newPkgs }:
+
 {
   config,
   pkgs,
@@ -83,13 +85,6 @@ in
     "flakes"
   ];
 
-  # systemd.sleep.settings.Sleep = ''
-  #   AllowSuspend=no
-  #   AllowHibernation=no
-  #   AllowHybridSleep=no
-  #   AllowSuspendThenHibernate=no
-  # '';
-
   systemd.services.immediate-shutdown = {
     description = "Immediate Shutdown Script";
 
@@ -128,8 +123,6 @@ in
       pkgs.libvdpau-va-gl
     ];
   };
-
-  # boot.initrd.kernelModules = [ "amdgpu" ];
 
   hardware.firmware = [ pkgs.linux-firmware ];
 
@@ -201,13 +194,11 @@ in
 
   environment.systemPackages = with pkgs; [
     openldap # for ldapsearch
-    google-chrome
-    # vscode
-    # arduino
-    # wineWowPackages.stable
-    # winetricks
+    newPkgs.google-chrome
+    newPkgs.vscode
   ];
 
+  ## Mounting `/home` on NFS was a bad idea, way too slow and unstable
   # fileSystems."/home" = {
   #   fsType = "nfs4";
   #   device = "10.3.1.6:/mnt/sas-10k/ds-home";

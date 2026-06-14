@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
-    # nixpkgs.url = "git+file:///home/cjdell/Projects/nixpkgs";
+    nixpkgs-new.url = "github:nixos/nixpkgs/nixos-26.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -9,6 +9,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-new,
       flake-utils,
     }:
 
@@ -26,10 +27,17 @@
             };
           };
 
+          newPkgs = import nixpkgs-new {
+            inherit system;
+            config = {
+              allowUnfree = true;
+            };
+          };
+
           sys = nixpkgs.lib.nixosSystem {
             inherit system;
             modules = [
-              ./configuration.nix
+              ((import ./configuration.nix) { inherit newPkgs; })
               { netboot.nfsServer = nfsServer; }
             ];
           };
