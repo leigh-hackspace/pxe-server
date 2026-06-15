@@ -1,5 +1,6 @@
 # This module creates netboot media containing the given NixOS
 # configuration.
+nfsPath:
 
 {
   config,
@@ -69,7 +70,7 @@ with lib;
 
       fileSystems."/nix/pxe-server-squashfs" = mkImageMediaOverride {
         fsType = "nfs4";
-        device = "${config.netboot.nfsServer}:/pxe-server-squashfs";
+        device = "${config.netboot.nfsServer}:/${nfsPath}";
         options = [
           "ro"
           "vers=4.2"

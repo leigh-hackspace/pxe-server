@@ -42,6 +42,14 @@
             ];
           };
 
+          sysMin = nixpkgs.lib.nixosSystem {
+            inherit system;
+            modules = [
+              ((import ./configuration-min.nix) { inherit newPkgs; })
+              { netboot.nfsServer = nfsServer; }
+            ];
+          };
+
           hostPkgs =
             if sys.pkgs.system == builtins.currentSystem then
               sys.pkgs
@@ -49,14 +57,20 @@
               nixpkgs.legacyPackages.${builtins.currentSystem};
 
           build = sys.config.system.build;
+          buildMin = sysMin.config.system.build;
         in
         {
           pixiecoreServer = hostPkgs.writers.writeBash "pixiecore-server" ''
             export NFS_SERVER=${nfsServer}
             export API_PORT=64182
+
             export KERNEL=${build.kernel}/bzImage
             export INITRD=${build.netbootRamdisk}/initrd
             export CMDLINE="init=${build.toplevel}/init loglevel=4"
+
+            export KERNEL_MIN=${buildMin.kernel}/bzImage
+            export INITRD_MIN=${buildMin.netbootRamdisk}/initrd
+            export CMDLINE_MIN="init=${buildMin.toplevel}/init loglevel=4"
 
             ${hostPkgs.procps}/bin/pkill -f pixiecore-api.ts
 
@@ -73,6 +87,7 @@
           nixStore = build.nixStore;
 
           squashfsStore = build.squashfsStore;
+          squashfsStoreMin = buildMin.squashfsStore;
         };
     };
 }

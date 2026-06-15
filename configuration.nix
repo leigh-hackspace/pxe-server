@@ -71,7 +71,7 @@ let
   '';
 in
 {
-  imports = [ ./netboot.nix ];
+  imports = [ ((import ./netboot.nix) "pxe-server-squashfs") ];
 
   nixpkgs.config.allowUnfree = true;
 
