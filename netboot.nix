@@ -89,7 +89,7 @@ with lib;
           "/nix/pxe-server-squashfs"
         ];
         fsType = "squashfs";
-        device = "/nix/pxe-server-squashfs/squashfs.squashfs";
+        device = "/sysroot/nix/pxe-server-squashfs/squashfs.squashfs";
         options = [
           "loop"
           "threads=multi"
