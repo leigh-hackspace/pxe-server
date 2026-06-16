@@ -42,7 +42,7 @@
             ];
           };
 
-          sysMin = nixpkgs.lib.nixosSystem {
+          sysMin = nixpkgs-new.lib.nixosSystem {
             inherit system;
             modules = [
               ((import ./configuration-min.nix) { inherit newPkgs; })

@@ -180,5 +180,7 @@ with lib;
           esac
         done
       '';
+
+      boot.initrd.systemd.emergencyAccess = true;
     };
 }
