@@ -9,6 +9,8 @@
 }:
 
 let
+  nfsPath = "pxe-server-squashfs"; # NFS share that will host this configuration
+
   # Login script - runs when user logs in
   loginScript = pkgs.writeScript "pam-login" ''
     #!/bin/sh
@@ -71,7 +73,7 @@ let
   '';
 in
 {
-  imports = [ ((import ./netboot.nix) "pxe-server-squashfs") ];
+  imports = [ ((import ./netboot.nix) nfsPath) ];
 
   nixpkgs.config.allowUnfree = true;
 

@@ -8,8 +8,11 @@
   ...
 }:
 
+let
+  nfsPath = "pxe-server-squashfs-min"; # NFS share that will host this configuration
+in
 {
-  imports = [ ((import ./netboot.nix) "pxe-server-squashfs-min") ];
+  imports = [ ((import ./netboot.nix) nfsPath) ];
 
   nixpkgs.config.allowUnfree = true;
 

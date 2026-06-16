@@ -84,7 +84,7 @@
               --port 64172 --status-port 64172 "$@"
           '';
 
-          nixStore = build.nixStore;
+          nixStore = build.nixStore; # Not used anymore
 
           squashfsStore = build.squashfsStore;
           squashfsStoreMin = buildMin.squashfsStore;
